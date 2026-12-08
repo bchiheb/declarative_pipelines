@@ -1,4 +1,4 @@
-description: Loss ratio (claims / premiums) by product line and region
+description: Loss ratio (claims / premiums) by product line, region and channel
 
 inputs:
   - policies_clean
@@ -7,7 +7,7 @@ inputs:
 steps:
   - name: aggregate
     input: claims_clean
-    by: [product_line, region]
+    by: [product_line, region, channel]
     metrics:
       claims_eur: [amount_eur, sum]
       claim_count: [claim_id, count]
@@ -15,14 +15,14 @@ steps:
 
   - name: aggregate
     input: policies_clean
-    by: [product_line, region]
+    by: [product_line, region, channel]
     metrics:
       earned_premium: [annual_premium, sum]
       policy_count: [policy_id, count]
 
   - name: join
     right: claims_by_segment
-    keys: [product_line, region]
+    keys: [product_line, region, channel]
     how: left
 
   - name: fillna
@@ -42,4 +42,4 @@ steps:
     decimals: 2
 
   - name: sort
-    by: [product_line, region]
+    by: [product_line, region, channel]

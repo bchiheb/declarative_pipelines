@@ -1,6 +1,7 @@
 columns:
   product_line: string
   region: string
+  channel: string
   policy_count: int
   earned_premium: float
   claim_count: int

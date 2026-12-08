@@ -1,4 +1,4 @@
-description: Claims converted to EUR and attached to active policies
+description: Claims converted to EUR and attached to active policies, without claims closed with no payment
 
 inputs:
   - claims
@@ -16,6 +16,9 @@ steps:
       AMOUNT: amount
       CURRENCY: currency
       STATUS: claim_status
+
+  - name: filter
+    condition: claim_status != 'closed_no_payment'
 
   - name: lookup
     table: fx_rates
