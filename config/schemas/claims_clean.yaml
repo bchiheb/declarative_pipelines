@@ -1,0 +1,11 @@
+columns:
+  claim_id: string
+  policy_id: int
+  claim_date: date
+  claim_status: string
+  currency: string
+  amount: float
+  amount_eur: float
+  product_line: string
+  region: string
+  channel: string

@@ -1,0 +1,11 @@
+columns:
+  policy_id: int
+  policy_ref: string
+  agency_code: string
+  product_code: string
+  product_line: string
+  label: string
+  region: string
+  channel: string
+  start_date: date
+  annual_premium: float

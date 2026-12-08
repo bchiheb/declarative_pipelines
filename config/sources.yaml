@@ -1,0 +1,21 @@
+policies:
+  format: csv
+  path: data/raw/policies.csv
+  options:
+    sep: ";"
+  parse_dates:
+    START_DATE: "%d/%m/%Y"
+
+claims:
+  format: csv
+  path: data/raw/claims.csv
+  parse_dates:
+    CLAIM_DATE: "%Y-%m-%d"
+
+products:
+  format: csv
+  path: data/raw/products.csv
+
+fx_rates:
+  format: csv
+  path: data/raw/fx_rates.csv

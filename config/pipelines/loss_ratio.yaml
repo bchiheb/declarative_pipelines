@@ -1,0 +1,45 @@
+description: Loss ratio (claims / premiums) by product line and region
+
+inputs:
+  - policies_clean
+  - claims_clean
+
+steps:
+  - name: aggregate
+    input: claims_clean
+    by: [product_line, region]
+    metrics:
+      claims_eur: [amount_eur, sum]
+      claim_count: [claim_id, count]
+    as: claims_by_segment
+
+  - name: aggregate
+    input: policies_clean
+    by: [product_line, region]
+    metrics:
+      earned_premium: [annual_premium, sum]
+      policy_count: [policy_id, count]
+
+  - name: join
+    right: claims_by_segment
+    keys: [product_line, region]
+    how: left
+
+  - name: fillna
+    columns: [claims_eur, claim_count]
+    value: 0
+
+  - name: compute
+    column: loss_ratio
+    expr: claims_eur / earned_premium
+
+  - name: round
+    columns: [loss_ratio]
+    decimals: 3
+
+  - name: round
+    columns: [claims_eur, earned_premium]
+    decimals: 2
+
+  - name: sort
+    by: [product_line, region]

@@ -1,0 +1,33 @@
+description: Claims converted to EUR and attached to active policies
+
+inputs:
+  - claims
+  - fx_rates
+  - policies_clean
+
+start: claims
+
+steps:
+  - name: rename
+    columns:
+      CLAIM_ID: claim_id
+      POLICY_ID: policy_id
+      CLAIM_DATE: claim_date
+      AMOUNT: amount
+      CURRENCY: currency
+      STATUS: claim_status
+
+  - name: lookup
+    table: fx_rates
+    key: currency
+    fields: [rate_to_eur]
+
+  - name: compute
+    column: amount_eur
+    expr: amount * rate_to_eur
+
+  - name: join
+    right: policies_clean
+    keys: [policy_id]
+    how: inner
+    columns: [policy_id, product_line, region, channel]

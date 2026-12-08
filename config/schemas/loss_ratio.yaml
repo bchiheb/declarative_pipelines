@@ -1,0 +1,8 @@
+columns:
+  product_line: string
+  region: string
+  policy_count: int
+  earned_premium: float
+  claim_count: int
+  claims_eur: float
+  loss_ratio: float

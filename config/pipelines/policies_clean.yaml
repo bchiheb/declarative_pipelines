@@ -1,0 +1,37 @@
+description: Active policies enriched with product line
+
+inputs:
+  - policies
+  - products
+
+start: policies
+
+steps:
+  - name: rename
+    columns:
+      POLICY_ID: policy_id
+      AGENCY: agency_code
+      PRODUCT_CODE: product_code
+      REGION: region
+      CHANNEL: channel
+      START_DATE: start_date
+      STATUS: status
+      ANNUAL_PREMIUM: annual_premium
+
+  - name: filter
+    condition: status == 'active'
+
+  - name: pad
+    column: agency_code
+    width: 5
+
+  - name: concat
+    output: policy_ref
+    columns: [region, policy_id]
+    sep: "-"
+
+  - name: join
+    right: products
+    keys: [product_code]
+    how: left
+    validate: many_to_one
